@@ -84,7 +84,8 @@ if (visitorCount) {
   goatCounter.dataset.goatcounter = 'https://rkwk2002.goatcounter.com/count';
   goatCounter.addEventListener('load', async () => {
     try {
-      const response = await fetch('https://rkwk2002.goatcounter.com/counter/TOTAL.json', { cache: 'no-store' });
+      const pagePath = encodeURIComponent(window.location.pathname);
+      const response = await fetch(`https://rkwk2002.goatcounter.com/counter/${pagePath}.json`, { cache: 'no-store' });
       if (!response.ok) throw new Error('Counter is unavailable');
       const result = await response.json();
       visitorCount.textContent = result.count ?? '—';
