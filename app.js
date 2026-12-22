@@ -75,3 +75,26 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
   dayHeadings.forEach((heading) => observer.observe(heading));
 }
+
+const visitorCount = document.getElementById('visitor-count');
+if (visitorCount) {
+  const goatCounter = document.createElement('script');
+  goatCounter.src = 'https://gc.zgo.at/count.js';
+  goatCounter.async = true;
+  goatCounter.dataset.goatcounter = 'https://rkwk2002.goatcounter.com/count';
+  goatCounter.addEventListener('load', async () => {
+    try {
+      const response = await fetch('https://rkwk2002.goatcounter.com/counter/TOTAL.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Counter is unavailable');
+      const result = await response.json();
+      visitorCount.textContent = result.count ?? '—';
+    } catch {
+      visitorCount.textContent = '설정 확인';
+      visitorCount.title = 'GoatCounter 설정에서 웹사이트 방문 수 표시를 허용해 주세요.';
+    }
+  });
+  goatCounter.addEventListener('error', () => {
+    visitorCount.textContent = '연결 확인';
+  });
+  document.head.append(goatCounter);
+}

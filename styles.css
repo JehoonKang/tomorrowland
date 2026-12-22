@@ -337,6 +337,11 @@ button { font: inherit; }
   .back-top { font-size: 8px; }
 }
 .knowledge-box { margin-block: 28px 36px; }
+.visitor-badge { position: fixed; z-index: 45; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 9px 14px; border: 1px solid rgba(106,242,237,.38); border-radius: 999px; color: #f7f5ff; background: rgba(8,11,32,.88); box-shadow: 0 8px 26px rgba(0,0,0,.25), inset 0 0 18px rgba(106,242,237,.04); backdrop-filter: blur(12px); font: 9px/1.2 var(--display); letter-spacing: .12em; }
+.visitor-badge-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 9px rgba(106,242,237,.85); }
+.visitor-badge-label { color: rgba(244,243,251,.72); font-weight: 700; }
+.visitor-badge-value { color: var(--cyan); font: 700 12px/1 var(--display); letter-spacing: .02em; }
+@media (max-width: 640px) { .visitor-badge { right: 11px; bottom: 11px; min-height: 35px; gap: 7px; padding: 7px 11px; font-size: 8px; } .visitor-badge-value { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
